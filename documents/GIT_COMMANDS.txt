@@ -1,0 +1,110 @@
+# Git Setup and Push Commands
+
+## STEP 0: Install Git (REQUIRED!)
+
+Git is not installed on your system. Install it first:
+
+1. **Download Git for Windows:**
+   https://git-scm.com/download/win
+
+2. **Or use Winget (if available):**
+   ```powershell
+   winget install --id Git.Git -e --source winget
+   ```
+
+3. **Or use Chocolatey:**
+   ```powershell
+   choco install git
+   ```
+
+4. **After installation, restart PowerShell and verify:**
+   ```powershell
+   git --version
+   ```
+
+## Initial Setup (After Installing Git)
+
+```powershell
+# Initialize git repository
+git init
+
+# Add the remote repository
+git remote add origin https://github.com/Rajath1987/ai-driven-ui-testing.git
+
+# Configure your git identity (if not already done)
+git config user.name "Your Name"
+git config user.email "your.email@example.com"
+```
+
+## Check Current Status
+
+```powershell
+# See what files will be committed
+git status
+```
+
+## Stage and Commit Files
+
+```powershell
+# Add all files
+git add .
+
+# Or add specific files/folders
+git add main.py
+git add config/
+git add src/
+git add tests/
+git add documents/
+git add .gitignore
+
+# Commit with a message
+git commit -m "Initial commit: AI-driven testing framework with restructured codebase"
+```
+
+## Push to GitHub
+
+```powershell
+# Push to main branch (first time)
+git branch -M main
+git push -u origin main
+
+# Or if the repository already has content, pull first
+git pull origin main --allow-unrelated-histories
+git push -u origin main
+```
+
+## Subsequent Updates
+
+```powershell
+# After making changes
+git add .
+git commit -m "Your commit message"
+git push
+```
+
+## Common Issues and Solutions
+
+### If repository already exists with content:
+```powershell
+git pull origin main --rebase
+git push origin main
+```
+
+### If you get authentication errors:
+You may need to use a Personal Access Token (PAT) instead of password:
+1. Go to GitHub → Settings → Developer settings → Personal access tokens
+2. Generate a new token with 'repo' permissions
+3. Use the token as your password when prompted
+
+### Alternative: Use GitHub CLI
+```powershell
+gh auth login
+gh repo clone Rajath1987/ai-driven-ui-testing
+# Then copy your files and commit
+```
+
+## Quick One-Liner (After Initial Setup)
+
+```powershell
+git add . ; git commit -m "Update: Latest changes" ; git push
+```
